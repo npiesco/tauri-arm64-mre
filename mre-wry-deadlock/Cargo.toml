@@ -7,3 +7,6 @@ description = "Minimal repro: wry WebView2 deadlock on Windows ARM64"
 [dependencies]
 wry = "0.54.1"
 tao = "0.34"
+
+[patch.crates-io]
+wry = { git = "https://github.com/npiesco/wry.git", branch = "fix/deferred-webview2-arm64" }

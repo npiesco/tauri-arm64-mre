@@ -15,3 +15,14 @@ serde_json = "1"
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
+
+[patch.crates-io]
+wry = { git = "https://github.com/npiesco/wry.git", branch = "fix/deferred-webview2-arm64" }
+tauri = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation", default-features = false }
+tauri-build = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation" }
+tauri-runtime-wry = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation" }
+tauri-runtime = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation" }
+tauri-utils = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation" }
+tauri-macros = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation" }
+tauri-codegen = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation" }
+tauri-plugin = { git = "https://github.com/npiesco/tauri.git", branch = "fix/deferred-webview2-creation" }
