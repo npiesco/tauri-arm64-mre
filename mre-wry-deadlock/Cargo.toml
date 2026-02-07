@@ -1,0 +1,9 @@
+[package]
+name = "mre-wry-deadlock"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal repro: wry WebView2 deadlock on Windows ARM64"
+
+[dependencies]
+wry = "0.54.1"
+tao = "0.34"

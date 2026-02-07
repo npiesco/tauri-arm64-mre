@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.0",
+  "productName": "mre-hwnd-race",
+  "version": "0.1.0",
+  "identifier": "com.mre.hwnd-race",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "MRE: HWND Race",
+        "width": 600,
+        "height": 400,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "capabilities": [
+        {
+          "identifier": "main-capability",
+          "windows": ["main", "child"],
+          "permissions": [
+            "core:default",
+            "core:window:default",
+            "core:event:default"
+          ]
+        }
+      ]
+    }
+  }
+}

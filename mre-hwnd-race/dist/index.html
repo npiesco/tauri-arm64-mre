@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRE: HWND Race</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+    h1 { color: #ff6b6b; }
+    button {
+      background: #4ecdc4;
+      color: #1a1a2e;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 8px 4px;
+    }
+    button:hover { background: #45b7aa; }
+    #result {
+      margin-top: 20px;
+      padding: 16px;
+      background: #16213e;
+      border-radius: 6px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      min-height: 60px;
+    }
+    .info { color: #a0a0a0; margin-top: 16px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Bug 2: CreateWindow HWND Race</h1>
+  <p>
+    Creates a child window and <strong>immediately</strong> calls
+    <code>.with_webview()</code> on it. On upstream Tauri, <code>create_window</code>
+    returns before the HWND is registered → the subsequent call can race and fail.
+  </p>
+
+  <button id="btn-create">Create Child Window</button>
+  <button id="btn-spam">Spam Create (10x)</button>
+
+  <div id="result">Click a button to test...</div>
+
+  <div class="info">
+    <p><strong>Expected (with fix):</strong> ✅ with_webview succeeded</p>
+    <p><strong>Actual (upstream):</strong> ❌ with_webview FAILED (intermittent)</p>
+  </div>
+
+  <script type="module">
+    const { invoke } = window.__TAURI__.core;
+
+    const resultEl = document.getElementById('result');
+
+    document.getElementById('btn-create').addEventListener('click', async () => {
+      resultEl.textContent = 'Creating child window...';
+      try {
+        const msg = await invoke('create_child_window');
+        resultEl.textContent = msg;
+      } catch (e) {
+        resultEl.textContent = `❌ Error: ${e}`;
+      }
+    });
+
+    document.getElementById('btn-spam').addEventListener('click', async () => {
+      resultEl.textContent = 'Spamming 10 create_child_window calls...\n';
+      for (let i = 0; i < 10; i++) {
+        try {
+          const msg = await invoke('create_child_window');
+          resultEl.textContent += `#${i + 1}: ${msg}\n`;
+        } catch (e) {
+          resultEl.textContent += `#${i + 1}: ❌ Error: ${e}\n`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

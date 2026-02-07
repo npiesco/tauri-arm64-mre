@@ -1,0 +1,10 @@
+# MRE: wry deadlock
+mre-wry-deadlock/target/
+
+# MRE: HWND race
+mre-hwnd-race/src-tauri/target/
+mre-hwnd-race/node_modules/
+
+# OS
+Thumbs.db
+.DS_Store
